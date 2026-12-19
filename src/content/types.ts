@@ -1,0 +1,5 @@
+export type Node = {id:string;domain:string;title:string;prerequisites:string[];dependency_note:string;goal:string;range_hint:string;card_id:string;initial_status:string};
+export type Task = {id:string;node_ids:string[];prompt:string;observe:string;optional?:boolean};
+export type Activity = {id:string;version:string;title:string;node_ids:string[];materials:string[];tasks:Task[];teaching:string;lower:string;extend:string;advance:string;observe:string;resources:unknown[];card_depth:string};
+export type Plan = {id:string;version:string;items:{activity_id:string;title:string;duration_hint:string;optional:boolean;reason:string}[]};
+export type Catalog = {schema_version:string;content_version:string;domains:Record<string,string>;nodes:Node[];activities:Activity[];initial_plan:Plan;retired_ids?:string[];initial_observation?:{id:string;date:string;source:string;note:string;node_ids:string[];assessment:null};exposure?:{resource_id:string;reported_through:string;frequency:string;as_of:string;mastery_inferred:boolean}};

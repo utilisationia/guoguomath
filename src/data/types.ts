@@ -1,0 +1,14 @@
+export type Result='correct'|'partial'|'incorrect'|'observed'|'not_attempted'|'uncertain'|null;
+export type Help='none'|'clarification'|'general_prompt'|'strategy_prompt'|'demonstration'|'partial_do'|'full_do'|'unknown'|null;
+export type SessionStatus='completed'|'partial'|'paused'|'not_started'|'skipped'|'spontaneous';
+export type Session={id:string;date:string;activity_id:string|null;activity_version:string|null;status:SessionStatus;context:string|null;interest:string|null;end_reason:string|null;behavior_note:string|null;created_at:string;updated_at:string};
+export type Observation={id:string;session_id:string;activity_id:string|null;activity_version:string|null;task_id:string|null;task_snapshot:string|null;node_ids:string[];actual_range:string|null;first_result:Result;help:Help;help_detail:string|null;after_result:Result;strategy:string|null;variant:string|null;note:string|null;material:string|null;created_at:string;updated_at:string;rev:number;voided:boolean};
+export type Assessment={id:string;node_id:string;scope:string;status:'U'|'in_progress'|'mastered'|'E'|'L1'|'L2'|'L3'|'L4'|'L5';source:'parent'|'advisor';flags:string[];evidence_ids:string[];rationale:string|null;advisor_date:string|null;content_version:string;updated_at:string};
+export type Idea={id:string;title:string;play:string;materials:string[];node_ids:string[];note:string;created_at:string;updated_at:string};
+export type MaterialState={id:string;name:string;owned:boolean|null};
+export type Revision={id:string;entity:'session'|'observation'|'assessment';entity_id:string;before:unknown;at:string};
+export type Handoff={id:string;created_at:string;sent_at:string|null;observation_ids:string[];session_ids:string[]};
+export type AppliedUpdate={id:string;applied_at:string;base_content_version:string;new_content_version:string};
+export const uid=()=>crypto.randomUUID();
+export const now=()=>new Date().toISOString();
+export const today=()=>new Date().toLocaleDateString('sv-SE');

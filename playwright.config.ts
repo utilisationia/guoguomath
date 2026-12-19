@@ -1,0 +1,2 @@
+import{defineConfig,devices}from'@playwright/test';
+export default defineConfig({testDir:'e2e',use:{...devices['Desktop Chrome'],viewport:{width:428,height:926},deviceScaleFactor:3,isMobile:true,hasTouch:true,baseURL:'http://127.0.0.1:4173',launchOptions:{executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}},webServer:{command:'npm run preview -- --port 4173',url:'http://127.0.0.1:4173',reuseExistingServer:!process.env.CI,timeout:30000}});
